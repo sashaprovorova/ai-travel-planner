@@ -27,13 +27,18 @@ class DayPlan(BaseModel):
 
 class Budget(BaseModel):
     accommodation: float = Field(ge=0)
-    food: float = Field(ge=0)
+    food: float = Field(gt=0)
     transport: float = Field(ge=0)
 
+class TravelEssentials(BaseModel):
+    accommodation: str = Field(min_length=10)
+    transport: str = Field(min_length=10)
+    food: str = Field(min_length=10)
 
 class Itinerary(BaseModel):
     destination: str
     summary: str
     days: list[DayPlan] = Field(min_length=1, max_length=7)
     budget: Budget
+    essentials: TravelEssentials
     tips: list[str] = Field(min_length=1, max_length=5)
